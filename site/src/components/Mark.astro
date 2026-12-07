@@ -1,0 +1,12 @@
+---
+// The app icon's watch (bow, crown, case, hands at ten past ten), in the site's lume and dial colours.
+interface Props { size?: number; class?: string }
+const { size = 30, class: cls } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="28 14 52 70" aria-hidden="true" focusable="false">
+  <circle cx="54" cy="22.5" r="5" fill="none" stroke="var(--lume)" stroke-width="3.6" />
+  <path d="M50.5 29.5h7q1.5 0 1.5 1.5v4.5h-10v-4.5q0-1.5 1.5-1.5z" fill="var(--lume)" />
+  <circle cx="54" cy="60" r="24" fill="var(--lume)" />
+  <path d="M54 60V44M54 60l11.5-6.5" stroke="var(--ground)" stroke-width="4.2" stroke-linecap="round" fill="none" />
+  <circle cx="54" cy="60" r="3.4" fill="var(--ground)" />
+</svg>

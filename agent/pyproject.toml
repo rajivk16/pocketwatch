@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pocketwatch"
+dynamic = ["version"]
+description = "Your laptop, in your pocket: the laptop-side agent for the Pocketwatch Android app."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Rajiv Kulkarni" }]
+keywords = ["android", "widget", "system-monitor", "claude-code", "laptop"]
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "psutil>=7.2",
+    "cryptography>=50.0",
+    "segno>=1.6",
+    "zeroconf>=0.148",
+]
+
+[project.urls]
+Homepage = "https://github.com/rajivk16/pocketwatch"
+Issues = "https://github.com/rajivk16/pocketwatch/issues"
+
+[project.scripts]
+pocketwatch = "pocketwatch.cli:main"
+
+[project.gui-scripts]
+pocketwatchw = "pocketwatch.cli:main"
+
+[tool.hatch.version]
+path = "src/pocketwatch/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pocketwatch"]

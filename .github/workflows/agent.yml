@@ -1,0 +1,69 @@
+name: agent
+
+on:
+  push:
+    branches: [main]
+    paths: ["agent/**", "scripts/install.*", ".github/workflows/agent.yml"]
+  pull_request:
+    paths: ["agent/**", "scripts/install.*", ".github/workflows/agent.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests
+        working-directory: agent
+        run: uv run --python "${{ matrix.python }}" python -m unittest discover -s tests
+
+      - name: Install the wheel like a user would
+        run: |
+          uv build --wheel agent -o dist
+          uv tool install --python "${{ matrix.python }}" dist/pocketwatch-*.whl
+          uv tool dir --bin >> "$GITHUB_PATH"
+
+      - name: Smoke run (start, /hello over TLS, doctor)
+        env:
+          PW_APPROVE: deny
+        run: |
+          export PW_HOME="$RUNNER_TEMP/pwhome"
+          pocketwatch version
+          pocketwatch start --port 8771 > "$RUNNER_TEMP/agent.log" 2>&1 &
+          for _ in $(seq 1 60); do
+            if curl -sk https://127.0.0.1:8771/hello | grep -q '"v": 3'; then break; fi
+            sleep 0.5
+          done
+          curl -sk https://127.0.0.1:8771/hello | grep '"v": 3' || { cat "$RUNNER_TEMP/agent.log"; exit 1; }
+          pocketwatch status --port 8771 | grep running
+          pocketwatch doctor --json --port 8771 > "$RUNNER_TEMP/doctor.json" || true
+          python -c "import json,sys; rows=json.load(open(sys.argv[1])); assert len(rows) == 12, rows; print('\n'.join(r['state'] + '  ' + r['name'] + '  ' + r['detail'] for r in rows))" "$RUNNER_TEMP/doctor.json"
+          pocketwatch uninstall --port 8771 --yes --purge
+
+      - name: Installer scripts parse
+        if: runner.os != 'Windows'
+        run: sh -n scripts/install.sh

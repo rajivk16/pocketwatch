@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: the Widget lab, the visual QA harness (adb shell am start -n io.github.rajivk16.pocketwatch/io.github.rajivk16.pocketwatch.lab.LabActivity). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".lab.LabActivity"
+            android:exported="true"
+            android:label="Widget lab" />
+    </application>
+</manifest>

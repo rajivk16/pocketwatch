@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Theme names and their one-line character, the appearance and contrast choices. -->
+<resources>
+    <string name="theme_wallpaper">Wallpaper</string>
+    <string name="theme_wallpaper_blurb">Your phone\'s own colours, from the wallpaper</string>
+    <string name="theme_ember">Ember</string>
+    <string name="theme_ember_blurb">Warm coral and toasted cream, bright and lively</string>
+    <string name="theme_tide">Tide</string>
+    <string name="theme_tide_blurb">Ocean blue that drifts into teal and violet</string>
+    <string name="theme_fern">Fern</string>
+    <string name="theme_fern_blurb">Calm leaf greens, easy on the eyes</string>
+    <string name="theme_orchid">Orchid</string>
+    <string name="theme_orchid_blurb">Vivid purple with the roundest letters</string>
+    <string name="theme_saffron">Saffron</string>
+    <string name="theme_saffron_blurb">Golden yellow, true to its seed</string>
+    <string name="theme_lagoon">Lagoon</string>
+    <string name="theme_lagoon_blurb">Clear aqua and soft sand</string>
+    <string name="theme_bubblegum">Bubblegum</string>
+    <string name="theme_bubblegum_blurb">Playful pinks with a fruit salad of accents</string>
+    <string name="theme_nebula">Nebula</string>
+    <string name="theme_nebula_blurb">Deep indigo with a rainbow of accents</string>
+    <string name="theme_graphite">Graphite</string>
+    <string name="theme_graphite_blurb">Monochrome and sharp, letters with square corners</string>
+    <string name="theme_wallpaper_old">Needs Android 12; showing Ember</string>
+    <string name="look_appearance">Appearance</string>
+    <string name="look_system">System</string>
+    <string name="look_light">Light</string>
+    <string name="look_dark">Dark</string>
+    <string name="look_contrast">Contrast</string>
+    <string name="look_standard">Standard</string>
+    <string name="look_medium">Medium</string>
+    <string name="look_high">High</string>
+    <string name="look_contrast_wallpaper">Wallpaper colours follow the phone\'s own contrast setting.</string>
+    <string name="look_title">Look</string>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Alerts (DESIGN "Alerts") -->
+    <string name="ch_claude">Claude Code</string>
+    <string name="ch_health">Laptop health</string>
+    <string name="ch_connection">Connection</string>
+    <string name="ch_working">Claude at work</string>
+
+    <string name="alert_hot_title">Laptop running hot</string>
+    <string name="alert_hot_text">Processor at %1$d °C.</string>
+    <string name="alert_hot_text_cause">Processor at %1$d °C. Busiest: %2$s.</string>
+    <string name="alert_battery_title">Laptop battery low</string>
+    <string name="alert_battery_text">%1$d %% left, not plugged in.</string>
+    <string name="alert_claude_title">Claude finished in %1$s</string>
+    <plurals name="alert_claude_text">
+        <item quantity="one">Worked for %1$d minute and has been quiet since.</item>
+        <item quantity="other">Worked for %1$d minutes and has been quiet since.</item>
+    </plurals>
+    <string name="alert_offline_title">Laptop stopped answering</string>
+    <plurals name="alert_offline_text">
+        <item quantity="one">No answer for %1$d minute. It may be asleep or off the network.</item>
+        <item quantity="other">No answer for %1$d minutes. It may be asleep or off the network.</item>
+    </plurals>
+
+    <!-- The live notification while a session works -->
+    <plurals name="notif_working">
+        <item quantity="one">Claude · working %1$d min</item>
+        <item quantity="other">Claude · working %1$d min</item>
+    </plurals>
+    <string name="notif_working_start">Claude · working</string>
+    <string name="notif_working_chip_start">Claude</string>
+    <string name="notif_working_text">Pocketwatch will tell you when it finishes</string>
+    <string name="notif_working_chip">%1$d min</string>
+
+    <!-- Laptop tab: alerts and feel -->
+    <string name="sec_alerts">Alerts</string>
+    <string name="alerts_body">Sent while Pocketwatch is live: the app is open or a widget is on your home screen.</string>
+    <string name="alert_sw_claude">Claude finished</string>
+    <string name="alert_sw_claude_sub">A session that worked has gone quiet for a minute</string>
+    <string name="alert_sw_hot">Running hot</string>
+    <string name="alert_sw_hot_sub">Processor at 85 °C or more</string>
+    <string name="alert_sw_battery">Battery low</string>
+    <string name="alert_sw_battery_sub">15 % or less and unplugged</string>
+    <string name="alert_sw_offline">Laptop stopped answering</string>
+    <string name="alert_sw_offline_sub">Two minutes without an answer (off by default: laptops sleep)</string>
+    <string name="alerts_blocked">Notifications are off for Pocketwatch, so alerts cannot reach you.</string>
+    <string name="alerts_will_ask">Turn one on and Android will ask whether Pocketwatch may notify you.</string>
+    <string name="alerts_open_settings">Turn on notifications</string>
+    <string name="sw_haptics">Haptics</string>
+    <string name="sw_haptics_sub">Ticks as you scrub a chart, a tap when an action starts</string>
+
+    <!-- About (Laptop tab) -->
+    <string name="sec_about">About</string>
+    <string name="about_line">Pocketwatch %1$s · MIT licence · free and open source</string>
+    <string name="about_source">Source on GitHub</string>
+    <string name="about_licences">Open-source licences</string>
+    <string name="about_licences_close">Close</string>
+
+    <!-- Actions -->
+    <string name="action_needs_claude">Needs Claude Code on the laptop</string>
+</resources>

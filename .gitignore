@@ -1,0 +1,35 @@
+# secrets and release keys: never commit
+signing/
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# build output
+*.apk
+*.aab
+build/
+.gradle/
+.kotlin/
+android/local.properties
+local.properties
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.egg-info/
+node_modules/
+.vercel/
+.astro/
+
+# local scratch
+/scripts/shots/
+*.log
+.superpowers/
+.DS_Store
+Thumbs.db
+
+# site QA
+.shots/
+.shots-*

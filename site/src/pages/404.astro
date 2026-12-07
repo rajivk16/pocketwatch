@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Dial from '../components/Dial.astro';
+---
+<Base title="Not found" description="This page does not exist." page="missing">
+  <section class="missing">
+    <div class="wrap missing__grid">
+      <div class="missing__dial">
+        <Dial mode="stopped" at={4 * 60 + 4} label="A stopped watch dial, its hands at 04:04" />
+      </div>
+      <div>
+        <p class="mono missing__code">04:04</p>
+        <h1 class="missing__title"><span class="line"><span data-intro="line">This watch stopped.</span></span></h1>
+        <p class="lead" data-intro="rise">There is nothing at this address. The page may have moved, or the link was mistyped.</p>
+        <p data-intro="fade" class="missing__ctas">
+          <a class="btn btn--lume" href="/"><svg class="btn__tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><line class="btn__hand" x1="10" y1="10" x2="10" y2="4.6" /><circle cx="10" cy="10" r="1.6" class="btn__pin" /></svg><span class="btn__roll"><span>Back to the start</span><span aria-hidden="true">Back to the start</span></span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .missing { padding: clamp(140px, 18vh, 200px) 0 clamp(96px, 12vw, 160px); }
+  .missing__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: center; }
+  .missing__dial { grid-column: 1 / span 5; opacity: 0.85; }
+  .missing__grid > div:last-child { grid-column: 7 / span 6; }
+  .missing__code { color: var(--lume); font-size: 1rem; margin-bottom: 16px; }
+  .missing__title { font-size: clamp(2.6rem, 5.6vw, 5rem); }
+  .missing__title .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .missing__title .line > span { display: inline-block; }
+  .missing .lead { margin-top: 24px; }
+  .missing__ctas { margin-top: 36px; }
+  @media (max-width: 900px) {
+    .missing__dial { grid-column: 3 / span 8; }
+    .missing__grid > div:last-child { grid-column: 1 / -1; }
+  }
+</style>

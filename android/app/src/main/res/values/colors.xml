@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The few colours the system needs before Compose draws: the window and splash ground (a neutral M3 surface,
+     since the chosen theme is not known yet) and the launcher icon's layers. Night values in values-night. -->
+<resources>
+    <color name="ground">#FBF8FD</color>
+    <color name="icon_bg">#3A2E9E</color>
+    <color name="icon_fg">#FFB59D</color>
+</resources>

@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import Mark from '../components/Mark.astro';
+import { site, download } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  page?: 'home' | 'setup' | 'missing';
+}
+const { title, description = site.description, page = 'home' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: site.name,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Android 8.0 or later; Windows, macOS or Linux laptop',
+  description: site.description,
+  url: site.url,
+  downloadUrl: download.apk,
+  license: 'https://opensource.org/licenses/MIT',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  codeRepository: site.repo,
+};
+const home = page === 'home' ? '' : '/';
+const nav = [
+  { href: `${home}#day`, label: 'A day' },
+  { href: `${home}#how`, label: 'How it works' },
+  { href: `${home}#security`, label: 'Security' },
+  { href: '/setup', label: 'Setup with Claude', current: page === 'setup' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0e0c21" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.add('reveal-fallback'); }, 2500);
+    </script>
+    <style is:global>
+      @view-transition { navigation: auto; }
+      @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <p class="visually-hidden" aria-live="polite" data-announce></p>
+    <header class="top" data-top>
+      <div class="wrap top__bar">
+        <a class="brand" href="/" aria-label="Pocketwatch, home"><Mark /> Pocketwatch</a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
+          <a href={site.repo}>GitHub</a>
+        </nav>
+        <a class="btn btn--lume" href={`${home}#download`}>
+          <svg class="btn__tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><line class="btn__hand" x1="10" y1="10" x2="10" y2="4.6" /><circle cx="10" cy="10" r="1.6" class="btn__pin" /></svg>
+          <span class="btn__roll"><span>Download</span><span aria-hidden="true">Download</span></span>
+        </a>
+        <details class="menu">
+          <summary>Menu</summary>
+          <div class="menu__panel">
+            {nav.map((n) => <a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
+            <a href={`${home}#download`}>Download</a>
+            <a href={site.repo}>GitHub</a>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p class="foot__mark" aria-hidden="true">Pocketwatch<span>.</span></p>
+        <div class="foot__row">
+          <p>Free and open source, MIT licence. Made for laptops that work hard.</p>
+          <nav class="foot__links" aria-label="Footer">
+            <a href={site.repo}>Source</a>
+            <a href={`${site.repo}/releases`}>Releases</a>
+            <a href={`${site.repo}/blob/main/SECURITY.md`}>Security policy</a>
+            <a href={`${site.repo}/blob/main/docs/PROTOCOL.md`}>Protocol</a>
+            <a href={`${site.repo}/issues`}>Issues</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import { boot } from '../scripts/motion';
+      boot();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+{"updated": 0, "cpu_temp_c": 68.5, "cpu_package_w": 21.4, "fan_rpm": [2650, 2480], "disk_temp_c": [41], "mobo_temp_c": 44.0, "list": [{"label": "CPU Package", "value": 68.5, "unit": "°C"}, {"label": "Fan #1", "value": 2650, "unit": "RPM"}]}

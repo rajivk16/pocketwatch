@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's words. Voice: short, plain, specific; sentence case (caps come from styles); no exclamation marks. -->
+<!-- Figures here are readings and labels ("12 procs", "4 cores"), not counted nouns in a sentence. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
+    <string name="app_name">Pocketwatch</string>
+    <string name="laptop_default">Laptop</string>
+    <string name="notif_title">Pocketwatch is live</string>
+    <string name="notif_text">Reading your laptop while the screen is on</string>
+    <string name="just_now">just now</string>
+    <string name="ago">%1$s ago</string>
+    <string name="error_link">That is not a valid pairing code. Make a fresh one on the laptop and scan it again.</string>
+    <string name="wifi_settings_missing">This phone has no Wi-Fi settings screen to open. Join Wi-Fi from the quick settings.</string>
+
+    <!-- Widget catalog -->
+    <string name="w_vitals_title">Vitals</string>
+    <string name="w_vitals_blurb">Processor and memory side by side, with bars or rings, over a line for your Claude sessions, disk and battery. Four by two.</string>
+    <string name="w_claude_title">Claude</string>
+    <string name="w_claude_blurb">How many Claude Code sessions are working, in a shape that bursts while they do, and a dot for each open one. Two by two.</string>
+    <string name="widget_description_vitals">Processor, memory, disk and battery on your Windows laptop.</string>
+    <string name="widget_description_claude">How many Claude Code sessions are working on your laptop.</string>
+
+    <!-- Shell -->
+    <string name="shell_kicker">Your laptop</string>
+    <string name="tab_live">Live</string>
+    <string name="tab_widgets">Widgets</string>
+    <string name="tab_actions">Actions</string>
+    <string name="tab_laptop">Laptop</string>
+
+    <!-- Status stamps -->
+    <string name="stamp_live">Live</string>
+    <string name="stamp_live_remote">Live · remote</string>
+    <string name="stamp_connecting">Connecting</string>
+    <string name="stamp_stale">Stale · %1$s</string>
+    <string name="stamp_off_wifi">Off Wi-Fi</string>
+    <string name="stamp_asleep">Asleep</string>
+    <string name="stamp_asleep_seen">Asleep · %1$s</string>
+    <string name="stamp_repair">Pair again</string>
+    <string name="stamp_locked">Locked</string>
+    <string name="stamp_unpaired">Not paired</string>
+    <string name="a11y_status_live">Laptop is live</string>
+    <string name="a11y_status_live_remote">Laptop is live, through its remote address</string>
+    <string name="a11y_status_seen">Laptop last answered %1$s</string>
+    <string name="a11y_status_asleep">Laptop is not answering</string>
+
+    <!-- Live tab (v4): hero, readings table, numbered sections, colophon -->
+    <string name="live_kicker_now">Right now</string>
+    <string name="live_kicker_last">Last known</string>
+    <string name="live_meta_home">Home Wi-Fi · %1$d ms</string>
+    <string name="live_meta_remote">Remote · %1$d ms</string>
+    <string name="head_idling">Idling</string>
+    <string name="head_cool">Running cool</string>
+    <string name="head_warm">Running warm</string>
+    <string name="head_hard">Working hard</string>
+    <string name="head_flat_out">Flat out</string>
+    <string name="head_hot">Running hot</string>
+    <string name="head_memory">Short on memory</string>
+    <string name="head_battery">Battery low</string>
+    <string name="head_quiet">Gone quiet</string>
+    <string name="head_asleep">Asleep</string>
+    <string name="head_off_wifi">Out of reach</string>
+    <string name="head_connecting">Connecting</string>
+    <string name="head_repair">Pair again</string>
+    <string name="head_locked">Locked</string>
+    <string name="lede_load">Processor at %1$d%% and memory at %2$d%%.</string>
+    <string name="lede_battery">Battery at %1$d%% and not charging, %2$s left.</string>
+    <string name="lede_unknown">time unknown</string>
+    <string name="lede_hot">Graphics at %1$d°C with the processor at %2$d%%.</string>
+    <string name="lede_memory">Memory at %1$d%%: %2$s of %3$s in use.</string>
+    <string name="lede_quiet">No answer for %1$s. These are its last numbers.</string>
+    <string name="lede_asleep">Last answered at %1$s. Wake it, or check that the laptop agent is running.</string>
+    <string name="lede_asleep_never">Not answering. Wake it, or check that the laptop agent is running.</string>
+    <string name="lede_off_wifi">This phone is off Wi-Fi. Join it, or set a remote address on the Laptop tab.</string>
+    <string name="lede_connecting">Waiting for the laptop to answer.</string>
+    <plurals name="lede_claude">
+        <item quantity="one">One Claude session is working.</item>
+        <item quantity="other">%1$d Claude sessions are working.</item>
+    </plurals>
+    <string name="live_cpu">Processor</string>
+    <string name="live_ram">Memory</string>
+    <string name="live_gpu">Graphics</string>
+    <string name="live_swap_label">Swap</string>
+    <string name="live_battery">Battery</string>
+    <string name="live_uptime">Uptime</string>
+    <string name="live_ghz">%1$s GHz</string>
+    <string name="live_procs">%1$d procs</string>
+    <string name="live_plugged">Plugged in</string>
+    <string name="live_on_battery">On battery</string>
+    <string name="live_left">%1$s left</string>
+    <string name="sec_hood">Under the hood</string>
+    <string name="sec_top">Busiest processes</string>
+    <string name="sec_claude">Claude Code</string>
+    <string name="live_cores">%1$d cores</string>
+    <string name="live_cores_caption">One column a core · busiest %1$d%%</string>
+    <string name="a11y_proc">%1$s, processor %2$d percent, memory %3$s</string>
+    <string name="live_claude_idle">All idle</string>
+    <string name="live_claude_sub">Of %1$d open</string>
+    <string name="live_working">Working</string>
+    <string name="live_idle">Idle %1$s</string>
+    <string name="live_no_sessions">No sessions open</string>
+    <string name="live_footer">Round trip %1$d ms · one reading a second</string>
+    <string name="live_footer_stale">Last reading at %1$s</string>
+    <string name="a11y_cores">%1$d cores, the busiest at %2$d percent</string>
+    <string name="a11y_claude">%1$d Claude Code sessions working of %2$d open</string>
+
+    <!-- Posters (nothing to show) -->
+    <string name="poster_repair_body">%1$s no longer accepts this phone. Pairing again takes one tap here and one on the laptop.</string>
+    <string name="poster_locked_body">The laptop saw too many wrong keys and is resting. It lets this phone back in shortly.</string>
+    <string name="btn_find_again">Find laptop again</string>
+    <string name="btn_finding">Looking on the Wi-Fi</string>
+    <string name="btn_pair_again">Pair again</string>
+    <string name="btn_pair">Pair a laptop</string>
+    <string name="btn_wifi">Open Wi-Fi settings</string>
+
+    <!-- Widgets tab -->
+    <string name="gallery_title">Your widgets</string>
+    <string name="theme_note">The theme colours the app and every widget that follows it. Customise gives one widget a theme of its own.</string>
+    <string name="a11y_theme">%1$s theme. %2$s. Double tap to use it for the app and widgets.</string>
+    <string name="a11y_theme_in_use">%1$s theme, in use. %2$s.</string>
+    <string name="gallery_lede">Eight widgets for your home screen, drawn live from your laptop. Pin one, then tune its colours and detail.</string>
+    <string name="gallery_live">Drawn live from your laptop</string>
+    <string name="gallery_sample">Sample data until your laptop answers</string>
+    <string name="gallery_size">%1$d × %2$d cells</string>
+    <string name="shelf_all">All</string>
+    <string name="shelf_small">Small</string>
+    <string name="shelf_wide">Wide</string>
+    <string name="shelf_large">Large</string>
+    <string name="btn_pin">Pin to home</string>
+    <string name="btn_customise">Customise</string>
+    <string name="pin_unsupported">This launcher cannot pin from here. Press and hold the home screen, then choose Widgets.</string>
+    <string name="pin_sent">Choose where it goes on your home screen.</string>
+    <string name="a11y_preview">%1$s preview. %2$s</string>
+    <plurals name="gallery_placed">
+        <item quantity="one">%1$d on home</item>
+        <item quantity="other">%1$d on home</item>
+    </plurals>
+    <plurals name="gallery_on_home">
+        <item quantity="one">%1$d placed</item>
+        <item quantity="other">%1$d placed</item>
+    </plurals>
+    <string name="sheet_kicker">Customise</string>
+    <string name="sheet_explain">These become the starting look for new widgets of this kind. A placed widget keeps its own: long-press it on the home screen to change it.</string>
+    <string name="sheet_pin">Pin with this look</string>
+    <string name="sheet_save">Save for new widgets</string>
+    <string name="sheet_reset">Back to the default look</string>
+    <string name="sheet_saved">Saved. New widgets start with this look.</string>
+    <string name="chip_unknown">Other</string>
+
+    <!-- Actions tab -->
+    <string name="actions_lede">Clean up your laptop from here, in two taps.</string>
+    <string name="actions_step1_n">1</string>
+    <string name="actions_step1">Tap to arm</string>
+    <string name="actions_step2_n">2</string>
+    <string name="actions_step2">Again within 4 s</string>
+    <string name="actions_legend_a11y">Step 1, tap an action to arm it. Step 2, tap it again within 4 seconds to run it.</string>
+    <string name="action_kind_script">Script</string>
+    <string name="action_meta_minutes">About %1$d min</string>
+    <string name="action_meta_seconds">Seconds</string>
+    <string name="actions_rule">Only actions listed on the laptop can run. This phone sends an action\'s name, never a command.</string>
+    <string name="actions_empty_unpaired_title">No laptop yet</string>
+    <string name="actions_empty_unpaired">Pair your laptop to see what it can do.</string>
+    <string name="actions_empty_waiting_title">Waiting for the laptop</string>
+    <string name="actions_empty_waiting">The list arrives with the laptop\'s first answer.</string>
+    <string name="actions_empty_none_title">No actions</string>
+    <string name="actions_empty_none">This laptop offers none. Add them to actions.json in the laptop\'s .pocketwatch folder, or update the agent.</string>
+    <string name="action_run">Run</string>
+    <string name="action_again">Tap again to run</string>
+    <string name="action_starting">Starting</string>
+    <string name="action_running">Running</string>
+    <string name="action_wait">Another action is running</string>
+    <string name="action_offline">Laptop not live</string>
+    <string name="a11y_action">%1$s: %2$s</string>
+    <string name="run_latest">Latest run</string>
+    <string name="run_running">Running</string>
+    <string name="run_done">Done</string>
+    <string name="run_failed">Failed</string>
+    <string name="run_cancelled">Cancelled</string>
+    <string name="run_timeout">Timed out</string>
+    <string name="run_waiting">Waiting for the first line of output</string>
+    <string name="run_no_output">No output</string>
+    <string name="run_cancel">Cancel run</string>
+
+    <!-- Laptop tab -->
+    <string name="laptop_kicker">Paired laptop · its certificate</string>
+    <string name="laptop_identity">The phone only talks to the laptop holding this certificate.</string>
+    <string name="laptop_fp">Cert %1$s</string>
+    <string name="fact_address">Address</string>
+    <string name="fact_protocol">Protocol</string>
+    <string name="fact_protocol_value">Version %1$d</string>
+    <string name="fact_phones">Phones paired</string>
+    <string name="fact_os">System</string>
+    <string name="fact_never">Not yet</string>
+    <string name="diag_title">Connection check</string>
+    <string name="diag_all_good">All clear</string>
+    <string name="diag_trouble">Needs a look</string>
+    <string name="forget_title">Forget this phone</string>
+    <string name="diag_wifi">Wi-Fi</string>
+    <string name="diag_wifi_on">Connected</string>
+    <string name="diag_wifi_off">Off</string>
+    <string name="diag_address">Looking at</string>
+    <string name="diag_remote">Remote address</string>
+    <string name="diag_remote_none">Not set</string>
+    <string name="diag_route">Answered via</string>
+    <string name="diag_route_lan">Home Wi-Fi · %1$s</string>
+    <string name="diag_route_tailscale">Tailscale · %1$s</string>
+    <string name="diag_route_remote">Remote · %1$s</string>
+    <string name="diag_answer">Last answer</string>
+    <string name="diag_latency">Round trip</string>
+    <string name="diag_poll">Last try</string>
+    <string name="diag_poll_none">None yet</string>
+    <string name="diag_poll_ok">Answered</string>
+    <string name="diag_poll_no_answer">No answer</string>
+    <string name="diag_poll_refused">Refused</string>
+    <string name="diag_poll_locked">Locked out</string>
+    <string name="diag_poll_cert">Other certificate</string>
+    <string name="diag_poll_when">%1$s, %2$s</string>
+    <string name="diag_find">Search on Wi-Fi</string>
+    <string name="diag_find_never">Not needed yet</string>
+    <string name="diag_find_searching">Looking</string>
+    <string name="diag_find_found">Found at %1$s</string>
+    <string name="diag_find_missed">Not found</string>
+    <string name="advice_wifi">Join the same Wi-Fi as the laptop. Everything comes back by itself. To see it from anywhere, set a remote address below.</string>
+    <string name="advice_tailscale">The laptop does not answer at its remote address. Check that Tailscale is on, on this phone and on the laptop, and that the laptop is awake.</string>
+    <string name="remote_title">Remote address</string>
+    <string name="remote_explain">Your laptop\'s Tailscale address, starts with 100. The app learns it by itself on home Wi-Fi; type it here if it has not yet. Then the laptop answers on mobile data too.</string>
+    <string name="remote_hint">100.101.102.103</string>
+    <string name="remote_save">Save remote address</string>
+    <string name="remote_saved">Saved. Checking whether the laptop answers there.</string>
+    <string name="remote_cleared">Remote address removed.</string>
+    <string name="remote_bad">That is not a Tailscale or home network address. It looks like 100.101.102.103.</string>
+    <string name="remote_answered">The laptop answered at its remote address.</string>
+    <string name="remote_silent">Nothing answered there yet. It works once Tailscale is on, on both devices.</string>
+    <string name="advice_wake">The laptop is not answering. Wake it and check the agent is running, then try Find laptop again.</string>
+    <string name="advice_repair">The laptop no longer accepts this phone, or it has a new certificate. Pair again.</string>
+    <string name="advice_wait">Locked out for a minute after wrong keys. Nothing to do, it clears by itself.</string>
+    <string name="advice_patience">Connecting. The first answer usually lands within a few seconds.</string>
+    <string name="devices_title">Phones this laptop trusts</string>
+    <string name="devices_loading">Asking the laptop</string>
+    <string name="devices_unreachable">The laptop did not answer, so its list is unknown right now.</string>
+    <string name="devices_forget_failed">The laptop did not forget that phone. Try again when it is live.</string>
+    <plurals name="devices_count">
+        <item quantity="one">%1$d phone has its own key.</item>
+        <item quantity="other">%1$d phones have their own key.</item>
+    </plurals>
+    <string name="device_this">This phone</string>
+    <string name="device_seen">Seen %1$s</string>
+    <string name="device_unnamed">Unnamed phone</string>
+    <string name="device_forget">Forget</string>
+    <string name="a11y_forget_device">Forget %1$s</string>
+    <string name="forget_self_explain">Forgetting this phone removes its key from the laptop and the pairing from this phone. Widgets show the pairing poster until you pair again.</string>
+    <string name="btn_forget_self">Forget this phone</string>
+    <string name="dialog_kicker">Cannot be undone</string>
+    <string name="dialog_keep">Keep it</string>
+    <string name="dialog_forget_title">Forget %1$s</string>
+    <string name="dialog_forget_body">That phone loses its key at once. It can pair again later.</string>
+    <string name="dialog_forget_yes">Forget it</string>
+    <string name="dialog_self_title">Forget this phone</string>
+    <string name="dialog_self_body">The laptop drops this phone\'s key and this phone forgets the laptop. You can pair again any time.</string>
+    <string name="dialog_self_yes">Forget this phone</string>
+
+    <!-- Pairing link (QR fallback) -->
+    <string name="link_kicker">Pairing code</string>
+    <string name="link_title">Pair with %1$s</string>
+    <string name="link_body">%1$s, port %2$d. Certificate %3$s. Continue only if this code is on your own laptop\'s screen; the laptop then asks you to approve this phone.</string>
+    <string name="link_yes">Pair this laptop</string>
+</resources>

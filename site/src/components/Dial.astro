@@ -1,0 +1,118 @@
+---
+// A 24-hour watch dial (24 at the top, 12 at the bottom). mode:
+//   clock   the visitor's local time, hour hand on the 24-hour scale, minutes and a ticking seconds hand
+//   day     a sample laptop day as a radial trace, event marks on the rim, and one lume hand that scroll drives
+//   stopped hands frozen (the 404)
+import { sampleDay, dayEvents } from '../data/site';
+
+interface Props {
+  mode: 'clock' | 'day' | 'stopped';
+  label: string;
+  class?: string;
+  /** stopped: the minute of the day the hands show */
+  at?: number;
+}
+const { mode, label, class: cls, at = 4 * 60 + 4 } = Astro.props;
+
+const R_OUT = 176;
+const pt = (minute: number, r: number) => {
+  const a = (minute / 1440) * Math.PI * 2;
+  return [+(r * Math.sin(a)).toFixed(2), +(-r * Math.cos(a)).toFixed(2)] as const;
+};
+const ticks = Array.from({ length: 96 }, (_, i) => {
+  const m = i * 15;
+  const len = i % 12 === 0 ? 22 : i % 4 === 0 ? 14 : 7;
+  const [x1, y1] = pt(m, R_OUT - len);
+  const [x2, y2] = pt(m, R_OUT);
+  return { x1, y1, x2, y2, major: i % 4 === 0 };
+});
+const numerals = [0, 3, 6, 9, 12, 15, 18, 21].map((h) => {
+  const [x, y] = pt(h * 60, 132);
+  return { x, y, text: h === 0 ? '24' : String(h).padStart(2, '0') };
+});
+
+// The day as an inner ring of ticks, one per quarter hour, as long as the processor was busy. Ticks the hand has
+// passed are lit; the hot ones in the warning colour. (The static frame shows every tick up to STILL lit.)
+const day = sampleDay();
+const STILL = 14 * 60 + 10; // the static frame (no JS, reduced motion): Claude finished
+const bars = day.map((d, i) => {
+  const mid = d.minute + 7.5;
+  const [x1, y1] = pt(mid, 66);
+  const [x2, y2] = pt(mid, 72 + (d.cpu / 100) * 46);
+  return { x1, y1, x2, y2, i, hot: d.cpu >= 75, lit: d.minute <= STILL };
+});
+const marks = dayEvents.map((e) => ({ ...e, xy: pt(e.minute, 188) }));
+const deg = (minute: number) => (minute / 1440) * 360;
+---
+<svg
+  class:list={['dial', `dial--${mode}`, cls]}
+  viewBox="-200 -200 400 400"
+  role="img"
+  aria-label={label}
+  data-dial={mode}
+>
+  <circle class="dial__face" r="196" />
+  <circle class="dial__rim" r={R_OUT + 8} />
+  <g class="dial__ticks">
+    {ticks.map((t) => <line class:list={['tick', t.major && 'tick--major']} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />)}
+  </g>
+
+  {mode === 'day' && (
+    <g class="dial__day">
+      <circle class="dial__base" r="60" />
+      <g class="dial__bars">
+        {bars.map((b) => <line class:list={['bar', b.hot && 'bar--hot']} x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} data-bar={b.i} data-lit={String(b.lit)} />)}
+      </g>
+      {marks.map((m) => <circle class:list={['dial__mark', `dial__mark--${m.tone}`]} cx={m.xy[0]} cy={m.xy[1]} r="4.5" data-mark={m.minute} data-active={String(m.minute <= STILL + 25)} />)}
+      <g class="hand hand--day" data-hand="day" style={`transform: rotate(${deg(STILL)}deg)`}>
+        <line x1="0" y1="26" x2="0" y2="-170" />
+        <circle cx="0" cy="-170" r="6" />
+      </g>
+      <circle class="dial__pin" r="7" />
+    </g>
+  )}
+
+  {mode !== 'day' && (
+    <g class="dial__hands">
+      <g class="hand hand--hour" data-hand="hour" style={`transform: rotate(${deg(at)}deg)`}>
+        <line x1="0" y1="18" x2="0" y2="-96" />
+      </g>
+      <g class="hand hand--minute" data-hand="minute" style={`transform: rotate(${((at % 60) / 60) * 360}deg)`}>
+        <line x1="0" y1="22" x2="0" y2="-150" />
+      </g>
+      <g class="hand hand--second" data-hand="second" style="transform: rotate(0deg)">
+        <line x1="0" y1="30" x2="0" y2="-166" />
+        <circle cx="0" cy="-166" r="4.5" />
+      </g>
+      <circle class="dial__pin" r="7" />
+    </g>
+  )}
+  <g class="dial__numerals">
+    {numerals.map((n) => <text x={n.x} y={n.y} dy="0.36em" text-anchor="middle">{n.text}</text>)}
+  </g>
+</svg>
+
+<style>
+  .dial { display: block; width: 100%; height: auto; overflow: visible; }
+  .dial__face { fill: var(--raised); }
+  .dial__rim { fill: none; stroke: var(--line); stroke-width: 1; }
+  .tick { stroke: var(--line); stroke-width: 1.4; stroke-linecap: round; }
+  .tick--major { stroke: rgba(243, 240, 255, 0.42); stroke-width: 2; }
+  .dial__numerals text { fill: var(--muted); font: 500 15px var(--mono); letter-spacing: 0.02em; paint-order: stroke; stroke: var(--raised); stroke-width: 6px; stroke-linejoin: round; }
+  .dial__base { fill: none; stroke: var(--line); stroke-dasharray: 2 5; }
+  .bar { stroke: rgba(243, 240, 255, 0.13); stroke-width: 5; stroke-linecap: round; transition: stroke 160ms ease-out; }
+  .bar[data-lit='true'] { stroke: var(--lume); }
+  .bar--hot[data-lit='true'] { stroke: var(--hot); }
+  .dial__mark { fill: var(--raised); stroke: var(--muted); stroke-width: 2; transition: fill 200ms, stroke 200ms; }
+  .dial__mark--hot { stroke: var(--hot); }
+  .dial__mark--claude, .dial__mark--battery { stroke: var(--lume); }
+  .dial__mark[data-active='true'] { fill: var(--lume); stroke: var(--lume); }
+  .dial__mark--hot[data-active='true'] { fill: var(--hot); stroke: var(--hot); }
+  .hand { transform-box: view-box; transform-origin: 0 0; }
+  .hand line { stroke-linecap: round; }
+  .hand--hour line { stroke: var(--ink); stroke-width: 7; }
+  .hand--minute line { stroke: var(--ink); stroke-width: 4.5; }
+  .hand--second line, .hand--day line { stroke: var(--lume); stroke-width: 2.2; }
+  .hand--second circle, .hand--day circle { fill: var(--lume); }
+  .dial__pin { fill: var(--lume); stroke: var(--ground); stroke-width: 3; }
+</style>

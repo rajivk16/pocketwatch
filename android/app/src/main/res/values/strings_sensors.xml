@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4.1 sensors: the Live tab's Sensors section, the new verdicts, and the Laptop tab's sensor check. -->
+<resources>
+    <string name="head_held_back">Held back</string>
+    <string name="lede_cpu_temp">Processor at %1$d°C with %2$d%% load.</string>
+    <string name="lede_gpu_thermal">Graphics slowing down for heat, processor at %1$d%%.</string>
+    <string name="lede_held_back">Processor at %1$d%% of its base clock under %2$d%% load.</string>
+
+    <string name="sec_sensors">Sensors</string>
+    <string name="sens_via_hwinfo">Via HWiNFO</string>
+    <string name="sens_via_helper">Via helper</string>
+    <string name="sens_gpu">Graphics</string>
+    <string name="sens_cpu">Processor</string>
+    <string name="sens_fans">Fans</string>
+    <string name="sens_battery">Battery health</string>
+    <string name="sens_wifi">Wi-Fi</string>
+    <string name="sens_drive">Drive %1$s</string>
+    <string name="sens_drive_free">%1$s free of %2$s</string>
+    <string name="sens_clock_pct">%1$d%% of base clock</string>
+    <string name="sens_health">%1$d%%</string>
+
+    <string name="sensors_title">Sensors</string>
+    <string name="sensors_all">All reported</string>
+    <string name="sensors_some">Reported: %1$d of %2$d</string>
+    <string name="sc_cpu_temp">CPU temperature</string>
+    <string name="sc_gpu">Graphics</string>
+    <string name="sc_battery">Battery health</string>
+    <string name="sc_wifi">Wi-Fi signal</string>
+    <string name="sc_drives">Drives</string>
+    <string name="sc_disk_temp">Drive temp</string>
+    <string name="sc_fans">Fans</string>
+    <string name="ss_agent">%1$s</string>
+    <string name="ss_agent_bare">Reported</string>
+    <string name="ss_hwinfo">%1$s · from HWiNFO</string>
+    <string name="ss_helper">%1$s · from helper</string>
+    <string name="ss_not_reported">Not reported</string>
+    <string name="ss_needs_helper">Needs helper</string>
+    <string name="ss_hwinfo_stopped">HWiNFO not running</string>
+    <string name="ss_helper_stale">Helper stopped</string>
+    <string name="ss_old_agent">Update the agent</string>
+    <string name="sensors_hint_needs_windows">Windows only lets programs with admin rights read the processor temperature, and the Pocketwatch agent runs without them. The optional helper fixes that: HWiNFO, started at sign-in, with the wanted sensors set to “Report value in Gadget”. docs/SENSORS.md in the Pocketwatch repository has the steps.</string>
+    <string name="sensors_hint_needs_macos">macOS keeps the processor temperature and fan speeds behind admin rights, so the agent reports what the system shares freely: battery, drives and graphics. docs/SENSORS.md in the Pocketwatch repository lists the options.</string>
+    <string name="sensors_hint_needs_linux">The kernel exposed no reading for this one. Install lm-sensors and run sudo sensors-detect, or load the driver for your board, then restart the agent. docs/SENSORS.md in the Pocketwatch repository has the details.</string>
+    <string name="sensors_hint_needs_other">This laptop does not share that reading with the agent. docs/SENSORS.md in the Pocketwatch repository lists what each system reports.</string>
+    <string name="sensors_hint_hwinfo_stopped">HWiNFO is set up but not running, so the agent ignores its old values. It starts at sign-in once agent\\setup-hwinfo.ps1 has been run once as administrator; or start HWiNFO now.</string>
+    <string name="sensors_hint_helper_stale">The sensor helper\'s file has not changed for a while, so the agent ignores it. Restart the helper on the laptop.</string>
+    <string name="sensors_hint_old_agent">This laptop\'s agent is too old to report sensors. Run the Pocketwatch installer on the laptop again to update it.</string>
+</resources>

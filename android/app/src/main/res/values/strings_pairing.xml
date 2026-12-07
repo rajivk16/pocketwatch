@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pairing: first run and re-pair. Nothing is typed on the happy path. -->
+<resources>
+    <string name="pair_close">Close</string>
+    <string name="pair_stamp_first">Pair · step 1 of 2</string>
+    <string name="pair_stamp_second">Pair · step 2 of 2</string>
+    <string name="pair_stamp_done">Paired</string>
+    <string name="pair_stamp_failed">Not paired</string>
+    <string name="pair_stamp_wifi">Off Wi-Fi</string>
+
+    <string name="pair_looking_title">Finding your laptop</string>
+    <string name="pair_looking_body">On the same Wi-Fi, the laptop announces itself. Keep this open; it shows up here by name.</string>
+    <string name="pair_looking_slow">Nothing yet. Check that the laptop is awake, on this Wi-Fi, and running the agent. Some routers hide devices from each other: then pair by QR or by address below.</string>
+    <string name="pair_found_one">Found it</string>
+    <string name="pair_found_many">Laptops nearby</string>
+    <string name="pair_found_body">Pairing asks the laptop for its own key for this phone. You approve it on the laptop.</string>
+    <string name="pair_choose">Choose a laptop</string>
+    <string name="pair_with">Pair with %1$s</string>
+    <plurals name="pair_offer_meta">
+        <item quantity="one">%1$s · %2$d phone paired</item>
+        <item quantity="other">%1$s · %2$d phones paired</item>
+    </plurals>
+    <string name="a11y_offer">%1$s, %2$s</string>
+
+    <string name="pair_asking_title">Asking the laptop</string>
+    <string name="pair_asking_body">Sending the request to %1$s.</string>
+    <string name="pair_code_title">Check the code</string>
+    <string name="pair_code_body">Press Yes on the laptop when it shows the same code. %1$s asks for 90 seconds.</string>
+    <string name="pair_wait">Waiting for Yes · %1$d:%2$02d</string>
+    <string name="a11y_code">Code %1$s</string>
+    <string name="pair_cancel">Cancel</string>
+    <string name="pair_done_title">Paired</string>
+    <string name="pair_done_body">%1$s trusts this phone now. Opening its first reading.</string>
+    <string name="pair_retry">Try again</string>
+    <string name="pair_back">Back to the list</string>
+
+    <string name="pair_perm_title">Look on your network</string>
+    <string name="pair_perm_body">To find the laptop by itself, this app needs to see devices on your home network. It only ever talks to your laptop.</string>
+    <string name="pair_perm_allow">Allow</string>
+    <string name="pair_refused_title">Network access is off</string>
+    <string name="pair_refused_body">Without it the app cannot find or reach the laptop. Allow it here, or in Settings, Apps, Pocketwatch, Permissions.</string>
+    <string name="pair_wifi_title">Join your home Wi-Fi</string>
+    <string name="pair_wifi_body">The laptop is found on your own network. Join the same Wi-Fi as the laptop and this page carries on by itself.</string>
+
+    <string name="fail_denied_title">Not approved</string>
+    <string name="fail_denied">Someone pressed No on %1$s. If that was a slip, try again and press Yes.</string>
+    <string name="fail_expired_title">No answer in time</string>
+    <string name="fail_expired">%1$s asked for 90 seconds and nobody answered. Try again with the laptop in front of you.</string>
+    <string name="fail_timeout_title">No answer in time</string>
+    <string name="fail_timeout">This phone stopped waiting for %1$s. Try again with the laptop in front of you.</string>
+    <string name="fail_mismatch_title">Codes did not match</string>
+    <string name="fail_mismatch">This phone worked out %1$s, the laptop said %2$s. Something between them is not your laptop, so nothing was saved. Try again on your home Wi-Fi.</string>
+    <string name="fail_busy_title">Laptop is busy</string>
+    <string name="fail_busy">%1$s is already asking about another phone. Answer that question on the laptop first, then try again.</string>
+    <string name="fail_rate_title">Too many tries</string>
+    <string name="fail_rate">The laptop takes three pairing requests every five minutes. Wait a few minutes, then try again.</string>
+    <string name="fail_unreachable_title">Laptop went quiet</string>
+    <string name="fail_unreachable">%1$s stopped answering. Check it is awake and on this Wi-Fi.</string>
+    <string name="fail_store_title">Could not save</string>
+    <string name="fail_store">This phone could not lock the laptop\'s key away safely. Restart the phone and pair again.</string>
+    <string name="fail_outdated_title">Update the laptop agent</string>
+    <string name="fail_outdated">%1$s runs an older laptop agent that pairs in a less safe way. Update the agent on the laptop, restart it, then pair again.</string>
+    <string name="fail_failed_title">Something went wrong</string>
+    <string name="fail_failed">The laptop answered in a way this app does not understand. Update the laptop agent and try again.</string>
+
+    <string name="pair_by_qr">Pair by QR code</string>
+    <string name="pair_qr_steps">On the laptop, run pocketwatch pair in a terminal. Point this phone\'s camera at the code and open the link. You confirm here before anything is saved.</string>
+    <string name="pair_by_address">Pair by address</string>
+    <string name="pair_address_explain">For networks that hide devices. Type the laptop\'s address, as the agent printed it. The code check still protects you.</string>
+    <string name="pair_address_hint">192.168.1.20</string>
+    <string name="pair_address_go">Look there</string>
+    <string name="pair_address_looking">Looking</string>
+    <string name="probe_bad">That is not a home network address. It looks like 192.168.1.20.</string>
+    <string name="probe_none">Nothing answered there. Check the address and that the laptop is awake.</string>
+    <string name="probe_not_agent">Something answered, but not the laptop agent.</string>
+    <string name="probe_mismatch">The laptop there described a different certificate than it showed. Nothing was saved.</string>
+</resources>

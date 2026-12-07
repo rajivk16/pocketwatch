@@ -1,0 +1,426 @@
+---
+import Base from '../layouts/Base.astro';
+import Dial from '../components/Dial.astro';
+import { site, download, claudePrompt, dayEvents, sampleDay } from '../data/site';
+import { release } from '../data/release';
+
+const { sums, version, apkCert } = release;
+const day = sampleDay();
+const still = dayEvents.find((e) => e.tone === 'claude')!;
+const stillMoment = day[Math.floor(still.minute / 15)];
+const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const dayData = { moments: day, events: dayEvents };
+---
+<Base>
+  <!-- HERO -------------------------------------------------------------------------------------------- -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title">
+          <span class="line"><span data-intro="line">Your laptop,</span></span>
+          <span class="line"><span data-intro="line">in your pocket.</span></span>
+        </h1>
+        <p class="lead hero__lead" data-intro="rise">
+          See how hot and busy it is, whether Claude Code is still working, and what needs a look. Free, open
+          source, and it never leaves your own network.
+        </p>
+        <div class="hero__ctas" data-intro="fade">
+          <a class="btn btn--lume" href="#download">
+            <svg class="btn__tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><line class="btn__hand" x1="10" y1="10" x2="10" y2="4.6" /><circle cx="10" cy="10" r="1.6" class="btn__pin" /></svg>
+            <span class="btn__roll"><span>Get Pocketwatch</span><span aria-hidden="true">Get Pocketwatch</span></span>
+          </a>
+          <a class="btn" href="#claude">
+            <svg class="btn__tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" /><line class="btn__hand" x1="10" y1="10" x2="10" y2="4.6" /><circle cx="10" cy="10" r="1.6" class="btn__pin" /></svg>
+            <span class="btn__roll"><span>Set it up with Claude Code</span><span aria-hidden="true">Set it up with Claude Code</span></span>
+          </a>
+        </div>
+        <p class="hero__meta muted" data-intro="fade">Android phone. Windows, macOS or Linux laptop. MIT licence.</p>
+      </div>
+      <div class="hero__stage">
+        <div data-intro="dial">
+          <Dial mode="clock" label="A 24-hour watch dial showing the time where you are" class="hero__dial" />
+        </div>
+        <figure class="hero__phone phone" data-intro="phone">
+          <img src="/shots/live.webp" width="720" height="1600" alt="The Live screen: the processor at 84 percent, running hot at 92 °C, and a Needs a look card for memory nearly full" fetchpriority="high" />
+        </figure>
+        <p class="hero__clock mono muted" aria-hidden="true">your local time, on a 24-hour dial</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- A DAY ON THE DIAL (signature) ------------------------------------------------------------------- -->
+  <section id="day" tabindex="-1" class="day" aria-labelledby="day-title" data-day>
+    <div class="day__stage">
+      <div class="wrap day__grid">
+        <div class="day__copy">
+          <h2 id="day-title">A day on the dial.</h2>
+          <p class="lead day__intro">
+            One laptop, one sample day. Scroll and the hand moves through it the way your finger moves across a
+            chart in the app, where the phone ticks for every minute you pass.
+          </p>
+          <div class="readout" data-readout>
+            <p class="readout__time mono"><span data-r-time>{hhmm(still.minute)}</span></p>
+            <p class="readout__figures mono">
+              <span><span data-r-cpu>{stillMoment.cpu}</span> % processor</span>
+              <span><span data-r-temp>{stillMoment.temp}</span> °C</span>
+            </p>
+            <p class="readout__event" data-r-tone={still.tone}><strong data-r-title>{still.title}</strong></p>
+            <p class="readout__detail muted" data-r-detail>{still.detail}</p>
+          </div>
+        </div>
+        <div class="day__dial">
+          <Dial mode="day" label="A sample laptop day drawn around a 24-hour dial: quiet overnight, a build that runs hot before noon, a Claude Code session that finishes at 14:10, low battery at 18:30" />
+        </div>
+      </div>
+      <p class="day__note wrap muted">An illustration of a typical day, not measured data.</p>
+    </div>
+    <script type="application/json" data-day-data set:html={JSON.stringify(dayData)} />
+  </section>
+
+  <!-- WHAT NEEDS A LOOK ------------------------------------------------------------------------------- -->
+  <section class="section unusual" aria-labelledby="unusual-title">
+    <div class="wrap unusual__grid" data-reveal-group>
+      <figure class="phone unusual__phone" data-reveal>
+        <img src="/shots/glance.webp" width="720" height="1600" loading="lazy" alt="The At a glance grid: processor, memory, graphics, CPU temperature, drive, download, upload and battery, each with its figure and a small trend line" />
+      </figure>
+      <div class="unusual__copy">
+        <h2 id="unusual-title" data-reveal>What's unusual comes first.</h2>
+        <p class="lead" data-reveal>
+          Running hot, memory nearly full, battery low: those lead, with the busiest process named. When nothing is
+          wrong there is nothing in the way, just a calm grid of every reading in the same order every time.
+        </p>
+        <ul class="facts" data-reveal>
+          <li><strong>Every reading opens.</strong> Tap a tile and it grows into 24 hours of history.</li>
+          <li><strong>You feel the chart.</strong> Drag across it and the phone ticks once a minute, firmer at the peak.</li>
+          <li><strong>Honest when it can't know.</strong> A laptop that stops answering is marked stale, never guessed.</li>
+        </ul>
+      </div>
+      <figure class="phone unusual__scrub" data-reveal>
+        <img src="/shots/scrub.webp" width="720" height="1600" loading="lazy" alt="A detail screen: processor at 80 percent with a chart, the finger reading 96 percent ten seconds ago, and low, average and peak below" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- CLAUDE ------------------------------------------------------------------------------------------- -->
+  <section class="section claude" aria-labelledby="claude-title">
+    <div class="wrap claude__grid" data-reveal-group>
+      <div class="claude__copy">
+        <h2 id="claude-title" data-reveal>Know when Claude is done.</h2>
+        <p class="lead" data-reveal>
+          Every Claude Code session on the laptop, working or idle. While one works, your notifications say how
+          long. When it finishes, one alert, then quiet.
+        </p>
+        <p class="notif" data-reveal>
+          <span class="visually-hidden">Example notification: </span>
+          <span class="notif__app"><span class="notif__dot" aria-hidden="true"></span>Pocketwatch</span>
+          <span class="notif__title">Claude · working 12 min</span>
+          <span class="notif__body">Pocketwatch will tell you when it finishes</span>
+        </p>
+      </div>
+      <figure class="phone claude__phone" data-reveal>
+        <img src="/shots/claude.webp" width="720" height="1600" loading="lazy" alt="The Claude Code panel: one session working in api-server, two others idle for 9 minutes and 1 hour" />
+      </figure>
+      <div class="claude__widgets" data-reveal>
+        <img src="/shots/widget-claude.webp" width="520" height="510" loading="lazy" alt="The Claude home-screen widget: 1 working, 5 open" />
+        <img src="/shots/widget-pulse.webp" width="520" height="323" loading="lazy" alt="The Pulse widget: processor at 66 percent with a trend line" />
+        <p class="muted claude__widgets-note">Eight home-screen widgets, from one figure to the whole laptop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS ----------------------------------------------------------------------------------- -->
+  <section id="how" tabindex="-1" class="section how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div data-reveal-group><h2 id="how-title" data-reveal>Three minutes, start to finish.</h2></div>
+      <ol class="steps" data-reveal-group>
+        <li class="step" data-reveal>
+          <span class="step__n mono" aria-hidden="true">01</span>
+          <h3>Run one line on the laptop</h3>
+          <p class="muted">It installs a small agent as you, starts it at sign-in, and checks every download against a checksum first.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__n mono" aria-hidden="true">02</span>
+          <h3>Install the app</h3>
+          <p class="muted">Get <code>pocketwatch.apk</code> from the release. Android asks once to allow installs from your browser.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__n mono" aria-hidden="true">03</span>
+          <h3>Check four digits</h3>
+          <p class="muted">Tap your laptop in the app. When both screens show the same code, press Yes on the laptop.</p>
+        </li>
+        <li class="step step--shot" data-reveal>
+          <figure class="phone phone--crop">
+            <img src="/shots/pair.webp" width="720" height="1600" loading="lazy" alt="The pairing screen: check the code 9162, waiting for Yes on the laptop" />
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CASEBACK (security) ------------------------------------------------------------------------------ -->
+  <section id="security" tabindex="-1" class="section caseback" aria-labelledby="security-title">
+    <div class="wrap caseback__grid" data-reveal-group>
+      <div class="caseback__ring" aria-hidden="true" data-reveal>
+        <svg viewBox="-200 -200 400 400" data-caseback>
+          <defs><path id="ring" d="M0 -158 A158 158 0 1 1 -0.01 -158" /></defs>
+          <circle r="190" class="caseback__plate" />
+          <circle r="176" class="caseback__edge" />
+          <g class="caseback__turn" data-caseback-ring>
+            <text class="caseback__engraving"><textPath href="#ring" textLength="986" lengthAdjust="spacing">PINNED CERTIFICATE · ONE KEY PER PHONE · NO CLOUD · NO ACCOUNT · OPEN SOURCE · MIT · </textPath></text>
+          </g>
+          <text class="caseback__center" text-anchor="middle" y="-8">POCKETWATCH</text>
+          <text class="caseback__center caseback__center--small" text-anchor="middle" y="22">{version ? `v${version}` : 'open source'}</text>
+        </svg>
+      </div>
+      <div class="caseback__copy">
+        <h2 id="security-title" data-reveal>Engraved on the back.</h2>
+        <p class="lead" data-reveal>
+          It puts a small server on your laptop, so it was built to be boring to attack, and went through an
+          independent security review before release.
+        </p>
+        <dl class="specs" data-reveal>
+          <div><dt>Your network only</dt><dd>It answers home and Tailscale addresses. Anything else is dropped before the encrypted handshake starts.</dd></div>
+          <div><dt>Pairing needs you</dt><dd>A four-digit code both sides compute, and your Yes on the laptop. The QR code holds no secret.</dd></div>
+          <div><dt>One key per phone</dt><dd>The laptop keeps only a salted hash, and you can revoke any phone.</dd></div>
+          <div><dt>A fixed list of actions</dt><dd>The phone sends an action's name, never a command. No shell, no files, no screen.</dd></div>
+          <div><dt>Checked downloads</dt><dd>The installers verify the package, every dependency and uv against checksums before running anything.</dd></div>
+        </dl>
+        <p data-reveal class="link-solo"><a href={`${site.repo}/blob/main/SECURITY.md`}>Read the security policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLAUDE CODE PROMPT ------------------------------------------------------------------------------- -->
+  <section id="claude" tabindex="-1" class="section prompt" aria-labelledby="prompt-title">
+    <div class="wrap prompt__grid" data-reveal-group>
+      <div class="prompt__copy">
+        <h2 id="prompt-title" data-reveal>Or let Claude set it up.</h2>
+        <p class="lead" data-reveal>
+          Open Claude Code on your laptop and paste this. It installs from the release, runs the doctor, fixes what
+          it finds and asks before anything that needs administrator rights.
+        </p>
+        <p data-reveal class="link-solo"><a href="/setup">More prompts for discovery, temperatures and away from home</a></p>
+      </div>
+      <div class="prompt__panel" data-reveal>
+        <div class="prompt__bar">
+          <span class="mono muted">Paste into Claude Code</span>
+          <button class="copy" type="button" data-copy="prompt">Copy prompt</button>
+        </div>
+        <pre class="code prompt__code" id="prompt"><code>{claudePrompt}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD ---------------------------------------------------------------------------------------- -->
+  <section id="download" tabindex="-1" class="section download" aria-labelledby="download-title">
+    <div class="wrap download__grid" data-reveal-group>
+      <div class="download__lead">
+        <h2 id="download-title" data-reveal>Get it.</h2>
+        <p class="lead" data-reveal>{version ? `Version ${version}.` : 'The latest release.'} Both halves are free.</p>
+        <div data-reveal>
+          <a class="btn btn--lume" href={download.apk}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span class="btn__roll"><span>Android app (.apk)</span><span aria-hidden="true">Android app (.apk)</span></span>
+          </a>
+          <p class="muted download__small">Android 8.0 or later.</p>
+        </div>
+      </div>
+      <div class="download__laptop" data-reveal>
+        <div class="tabs" role="tablist" aria-label="Laptop system" data-tabs>
+          <button role="tab" id="tab-unix" aria-controls="panel-unix" aria-selected="true" type="button">macOS or Linux</button>
+          <button role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1" type="button">Windows</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
+          <div class="cmd__bar"><p class="muted">In a terminal:</p><button class="copy" type="button" data-copy="cmd-unix">Copy<span class="visually-hidden"> the macOS and Linux command</span></button></div>
+          <pre class="code cmd" id="cmd-unix" tabindex="0" aria-label="macOS and Linux install command"><code>{download.sh}</code></pre>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-win" aria-labelledby="tab-win">
+          <div class="cmd__bar"><p class="muted">In PowerShell (one firewall prompt follows; press Yes):</p><button class="copy" type="button" data-copy="cmd-win">Copy<span class="visually-hidden"> the Windows command</span></button></div>
+          <pre class="code cmd" id="cmd-win" tabindex="0" aria-label="Windows install command"><code>{download.ps1}</code></pre>
+        </div>
+        {sums.length > 0 ? (
+          <details class="sums">
+            <summary>SHA-256 checksums</summary>
+            <table>
+              <thead><tr><th scope="col">File</th><th scope="col">SHA-256</th></tr></thead>
+              <tbody>{sums.map((s) => <tr><td class="mono">{s.file}</td><td class="mono sums__hash">{s.sha256}</td></tr>)}</tbody>
+            </table>
+            {apkCert && <p class="muted sums__cert">The APK is signed with the certificate whose SHA-256 is <code class="sums__hash">{apkCert}</code>. Check it with <code>apksigner verify --print-certs pocketwatch.apk</code>.</p>}
+          </details>
+        ) : (
+          <p class="muted"><a href={download.sums}>SHA-256 checksums</a> are published with every release.</p>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding: clamp(120px, 16vh, 168px) 0 clamp(72px, 10vw, 120px); overflow: hidden; }
+  .hero__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: center; }
+  .hero__copy { grid-column: 1 / span 7; position: relative; z-index: 2; }
+  .hero__title { font-size: var(--t-display); margin-left: -0.05em; font-weight: 680; }
+  .hero__title .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .hero__title .line > span { display: inline-block; }
+  .hero__title .line:last-child > span { color: var(--lume); }
+  .hero__lead { margin-top: 32px; max-width: 34ch; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .hero__meta { margin-top: 28px; font-size: var(--t-small); }
+  .hero__stage { grid-column: 8 / span 5; position: relative; }
+  .hero__dial { max-width: 520px; margin-left: auto; }
+  .hero__phone { position: absolute; width: 42%; left: -14%; bottom: -12%; rotate: -4deg; }
+  .hero__clock { position: absolute; right: 0; top: -32px; font-size: 0.8125rem; margin: 0; }
+  @media (max-width: 900px) {
+    .hero__copy, .hero__stage { grid-column: 1 / -1; }
+    .hero__stage { margin: 56px auto 40px; width: min(100%, 420px); }
+    .hero__phone { width: 38%; left: -4%; bottom: -14%; }
+  }
+
+  /* DAY */
+  .day { height: 420vh; border-top: 1px solid var(--line); }
+  .day__stage { position: sticky; top: 0; height: 100vh; min-height: 620px; display: flex; flex-direction: column; justify-content: center; }
+  .day__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: center; width: 100%; }
+  .day__copy { grid-column: 1 / span 5; }
+  .day__intro { margin-top: 24px; max-width: 36ch; }
+  .day__dial { grid-column: 7 / span 6; max-width: min(640px, 78vh); justify-self: end; width: 100%; }
+  .readout { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; min-height: 13.5rem; }
+  .readout__time { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin: 0; }
+  .readout__figures { display: flex; gap: 22px; margin-top: 12px; color: var(--muted); font-size: 0.9375rem; }
+  .readout__event { margin-top: 20px; font-size: 1.375rem; letter-spacing: -0.01em; }
+  .readout__event[data-r-tone='hot'] strong { color: var(--hot); }
+  .readout__event[data-r-tone='claude'] strong, .readout__event[data-r-tone='battery'] strong { color: var(--lume); }
+  .readout__detail { margin-top: 6px; max-width: 38ch; }
+  .day__note { position: absolute; bottom: 24px; left: 0; right: 0; font-size: 0.8125rem; }
+  @media (max-width: 900px) {
+    .day { height: 300vh; }
+    .day__grid { grid-template-columns: 1fr; gap: 12px; }
+    .day__copy, .day__dial { grid-column: 1 / -1; }
+    .day__copy { order: 2; }
+    .day__intro { display: none; }
+    .day__dial { justify-self: center; max-width: min(360px, 44vh); }
+    .readout { margin-top: 8px; padding-top: 14px; min-height: 11.5rem; }
+    .readout__time { font-size: 2.75rem; }
+    .readout__event { margin-top: 10px; font-size: 1.15rem; }
+    .day__copy h2 { font-size: 1.75rem; }
+    .day__note { position: static; margin-top: 10px; }
+    .day__stage { justify-content: flex-start; padding-top: 88px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .day { height: auto; } .day__stage { position: relative; height: auto; padding: 120px 0; } }
+
+  /* UNUSUAL: offset pair */
+  .unusual__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: start; }
+  .unusual__phone { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+  .unusual__copy { grid-column: 6 / span 7; padding-top: 8vw; }
+  .unusual__copy .lead { margin-top: 28px; }
+  .unusual__scrub { grid-column: 9 / span 3; margin-top: 56px; rotate: 3deg; }
+  .facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 18px; max-width: 54ch; }
+  .facts li { padding-left: 22px; position: relative; color: var(--muted); }
+  .facts li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--lume); }
+  .facts strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 900px) {
+    .unusual__phone { grid-column: 1 / span 7; grid-row: auto; }
+    .unusual__scrub { grid-column: 8 / span 5; margin-top: 30%; }
+    .unusual__copy { grid-column: 1 / -1; grid-row: 1; padding-top: 0; margin-bottom: 40px; }
+  }
+
+  /* CLAUDE: wide band */
+  .claude { background: var(--raised); border-block: 1px solid var(--line); }
+  .claude__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: center; }
+  .claude__copy { grid-column: 1 / span 5; }
+  .claude__copy .lead { margin-top: 28px; }
+  .claude__phone { grid-column: 6 / span 3; }
+  .claude__widgets { grid-column: 10 / span 3; display: grid; gap: 16px; }
+  .claude__widgets img { border-radius: 24px; }
+  .claude__widgets-note { font-size: var(--t-small); }
+  .notif { margin-top: 36px; display: grid; gap: 2px; padding: 16px 20px; border-radius: 22px; background: #f2eff8; color: #1b1832; max-width: 380px; }
+  .notif__app { font-size: 0.8125rem; display: inline-flex; align-items: center; gap: 8px; color: #4b4766; }
+  .notif__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--indigo); }
+  .notif__title { font-weight: 600; font-size: 1.05rem; }
+  .notif__body { font-size: 0.9375rem; color: #4b4766; }
+  @media (max-width: 900px) {
+    .claude__copy { grid-column: 1 / -1; margin-bottom: 32px; }
+    .claude__phone { grid-column: 1 / span 7; }
+    .claude__widgets { grid-column: 8 / span 5; }
+  }
+
+  /* STEPS: a real sequence */
+  .steps { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
+  .step { grid-column: span 3; border-top: 1px solid var(--line); padding-top: 24px; }
+  .step__n { display: block; color: var(--lume); font-size: 0.9375rem; margin-bottom: 40px; }
+  .step h3 { margin-bottom: 12px; }
+  .step code { font-size: 0.9em; color: var(--ink); }
+  .step--shot { border: 0; padding: 0; margin-top: -40px; }
+  .phone--crop { aspect-ratio: 720 / 820; }
+  .how h2 { max-width: 12ch; }
+  @media (max-width: 900px) {
+    .step { grid-column: 1 / -1; }
+    .step__n { margin-bottom: 16px; }
+    .step--shot { grid-column: 3 / span 8; margin-top: 16px; }
+  }
+
+  /* CASEBACK */
+  .caseback { background: var(--indigo); }
+  .caseback__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: center; }
+  .caseback__ring { grid-column: 1 / span 5; align-self: start; position: sticky; top: 120px; }
+  .caseback__ring svg { width: 100%; height: auto; display: block; }
+  .caseback__plate { fill: #2f257f; }
+  .caseback__edge { fill: none; stroke: rgba(243, 240, 255, 0.28); }
+  .caseback__turn { transform-box: view-box; transform-origin: 0 0; }
+  .caseback__engraving { fill: rgba(243, 240, 255, 0.82); font: 600 15.5px var(--mono); letter-spacing: 0.2em; }
+  .caseback__center { fill: var(--lume); font: 700 26px var(--sans); letter-spacing: 0.14em; }
+  .caseback__center--small { fill: rgba(243, 240, 255, 0.75); font: 500 15px var(--mono); letter-spacing: 0.1em; }
+  .caseback__copy { grid-column: 7 / span 6; }
+  .caseback__copy .lead { margin-top: 24px; color: rgba(243, 240, 255, 0.88); }
+  .caseback a { text-decoration-color: var(--lume); }
+  .specs { margin: 40px 0 32px; display: grid; }
+  .specs div { display: grid; grid-template-columns: 11rem 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(243, 240, 255, 0.2); }
+  .specs dt { font-weight: 600; }
+  .specs dd { margin: 0; color: rgba(243, 240, 255, 0.88); }
+  @media (max-width: 900px) {
+    .caseback__ring { grid-column: 3 / span 8; margin-bottom: 32px; position: static; }
+    .caseback__copy { grid-column: 1 / -1; }
+    .specs div { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* PROMPT */
+  .prompt__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: start; }
+  .prompt__copy { grid-column: 1 / span 4; }
+  .prompt__copy .lead { margin: 24px 0; }
+  .prompt__panel { grid-column: 6 / span 7; }
+  .prompt__bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.8125rem; }
+  .prompt__code { white-space: pre-wrap; font-size: 0.9375rem; padding: 28px; }
+  @media (max-width: 900px) { .prompt__copy, .prompt__panel { grid-column: 1 / -1; } }
+
+  /* DOWNLOAD */
+  .download { border-top: 1px solid var(--line); }
+  .download__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: start; }
+  .download__lead { grid-column: 1 / span 4; }
+  .download__lead h2 { font-size: clamp(3.5rem, 7.5vw, 6.75rem); white-space: nowrap; }
+  .download__lead .lead { margin: 20px 0 32px; }
+  .download__small { margin-top: 12px; font-size: var(--t-small); }
+  .download__laptop { grid-column: 6 / span 7; min-width: 0; }
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 24px; }
+  .tabs button { font: 600 0.9375rem var(--sans); color: var(--muted); background: transparent; border: 0; border-radius: 999px; min-height: 40px; padding: 0 18px; cursor: pointer; transition: color 200ms, background-color 200ms, font-variation-settings 200ms; }
+  .tabs button:hover { color: var(--ink); font-variation-settings: 'ROND' 100; background: rgba(243, 240, 255, 0.22); }
+  .tabs button[aria-selected='true']:hover { background: #fff; }
+  .tabs button[aria-selected='true'] { background: var(--ink); color: var(--ground); }
+  .tabpanel + .tabpanel { margin-top: 24px; }
+  .tabpanel[hidden] { display: none; }
+  .cmd__bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .cmd__bar p { font-size: var(--t-small); }
+  .cmd { white-space: pre-wrap; overflow-wrap: normal; font-size: 0.8125rem; }
+  @media (max-width: 900px) { .cmd { white-space: pre; overflow-x: auto; } }
+  .sums { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .sums summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  .sums table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.75rem; }
+  .sums th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 12px 6px 0; }
+  .sums td { padding: 6px 12px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .sums__hash { word-break: break-all; color: var(--muted); }
+  .sums__cert { margin-top: 18px; font-size: 0.8125rem; max-width: none; }
+  .sums__cert code { font-size: 0.75rem; }
+  @media (max-width: 900px) {
+    .download__lead, .download__laptop { grid-column: 1 / -1; }
+    .download__laptop { margin-top: 48px; }
+  }
+</style>

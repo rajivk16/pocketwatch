@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pocketwatch: bow, crown and case, the hands at ten past ten. Inside the 66 dp safe circle of an adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 82 %, nudged down: the bow clears the round mask (safe zone, radius 33). -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.82" android:scaleY="0.82" android:translateY="3">
+        <!-- bow -->
+        <path android:strokeColor="@color/icon_fg" android:strokeWidth="3.6" android:fillColor="#00000000" android:pathData="M54,22.5m-5,0a5,5 0 1 1 10,0a5,5 0 1 1 -10,0" />
+        <!-- crown -->
+        <path android:fillColor="@color/icon_fg" android:pathData="M50.5,29.5 L57.5,29.5 Q59,29.5 59,31 L59,35.5 L49,35.5 L49,31 Q49,29.5 50.5,29.5Z" />
+        <!-- case -->
+        <path android:fillColor="@color/icon_fg" android:pathData="M54,60m-24,0a24,24 0 1 1 48,0a24,24 0 1 1 -48,0" />
+        <!-- hands and pivot -->
+        <path android:strokeColor="@color/icon_bg" android:strokeWidth="4.2" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M54,60 L54,44 M54,60 L65.5,53.5" />
+        <path android:fillColor="@color/icon_bg" android:pathData="M54,60m-3.4,0a3.4,3.4 0 1 1 6.8,0a3.4,3.4 0 1 1 -6.8,0" />
+    </group>
+</vector>

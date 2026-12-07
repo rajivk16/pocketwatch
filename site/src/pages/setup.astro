@@ -1,0 +1,76 @@
+---
+// The Claude Code prompts, read at build time from docs/SETUP-WITH-CLAUDE.md (one source for repo and site).
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Base from '../layouts/Base.astro';
+import { site, unwrap } from '../data/site';
+
+const md = readFileSync(resolve(process.cwd(), '../docs/SETUP-WITH-CLAUDE.md'), 'utf8');
+const prompts = [...md.matchAll(/^## (.+)\n+```text\n([\s\S]*?)\n```/gm)].map((m, i) => ({
+  id: `prompt-${i + 1}`,
+  title: m[1].trim(),
+  text: unwrap(m[2].trim()),
+}));
+---
+<Base title="Set up with Claude Code" description="Copy-paste prompts that let Claude Code install, fix and uninstall Pocketwatch on your laptop." page="setup">
+  <section class="setup">
+    <div class="wrap">
+      <header class="setup__head">
+        <h1 class="setup__title">
+          <span class="line"><span data-intro="line">Let Claude</span></span>
+          <span class="line"><span data-intro="line">do the setup.</span></span>
+        </h1>
+        <p class="lead" data-intro="rise">
+          Copy a prompt, paste it into <a href="https://claude.com/claude-code">Claude Code</a> running on your
+          laptop, and let it work. Each prompt says what it may and may not do; Claude asks before anything that
+          needs administrator rights.
+        </p>
+      </header>
+      <ol class="prompts">
+        {prompts.map((p, i) => (
+          <li class="prompt-item" data-reveal-group>
+            <div class="prompt-item__head" data-reveal>
+              <span class="prompt-item__step" aria-hidden="true">
+                <svg viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="16" class="step__track" />
+                  <circle cx="20" cy="20" r="16" class="step__arc" pathLength="100" stroke-dasharray={`${((i + 1) / prompts.length) * 100} 100`} />
+                </svg>
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+              </span>
+              <h2>{p.title}</h2>
+              <button class="copy" type="button" data-copy={p.id}>Copy prompt<span class="visually-hidden">: {p.title}</span></button>
+            </div>
+            <pre class="code" id={p.id} data-reveal><code>{p.text}</code></pre>
+          </li>
+        ))}
+      </ol>
+      <p class="muted setup__foot">The same prompts live in the repository: <a href={`${site.repo}/blob/main/docs/SETUP-WITH-CLAUDE.md`}>docs/SETUP-WITH-CLAUDE.md</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .setup { padding: clamp(140px, 18vh, 200px) 0 clamp(96px, 12vw, 160px); }
+  .setup__head { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: end; }
+  .setup__title { grid-column: 1 / span 7; font-size: clamp(2.8rem, 6.4vw, 6rem); margin-left: -0.04em; }
+  .setup__title .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .setup__title .line > span { display: inline-block; }
+  .setup__title .line:last-child > span { color: var(--lume); }
+  .setup__head .lead { grid-column: 8 / span 5; }
+  .prompts { list-style: none; margin: clamp(64px, 9vw, 120px) 0 0; padding: 0; display: grid; gap: 56px; }
+  .prompt-item { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); border-top: 1px solid var(--line); padding-top: 24px; }
+  .prompt-item__head { grid-column: 1 / span 4; display: grid; gap: 14px; align-content: start; justify-items: start; }
+  .prompt-item__step { position: relative; display: grid; place-items: center; width: 52px; height: 52px; color: var(--lume); font-size: 0.875rem; }
+  .prompt-item__step svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+  .step__track { fill: none; stroke: var(--line); stroke-width: 2.5; }
+  .step__arc { fill: none; stroke: var(--lume); stroke-width: 2.5; stroke-linecap: round; }
+  .prompt-item__head { position: sticky; top: 96px; align-self: start; }
+  @media (max-width: 900px) { .prompt-item__head { position: static; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; } .prompt-item__head .copy { grid-column: 1 / -1; } }
+  .prompt-item h2 { font-size: var(--t-h3); letter-spacing: -0.015em; line-height: 1.2; font-weight: 600; }
+  .prompt-item .code { grid-column: 5 / span 8; white-space: pre-wrap; font-size: 0.9rem; }
+  .setup__foot { margin-top: 72px; }
+  .setup__foot a { display: inline-block; padding: 4px 0; }
+  @media (max-width: 900px) {
+    .setup__title, .setup__head .lead, .prompt-item__head, .prompt-item .code { grid-column: 1 / -1; }
+  }
+</style>

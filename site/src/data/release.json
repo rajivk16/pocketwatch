@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "apkCert": "36f14959100ccea0a187b8ced1a29b91c404e86f6aa885e1058827f86c201f23",
+  "sums": [
+    {
+      "sha256": "788655dcce5e96dc202d6006d0d3191b4cd062d2039dd44b5a6b27f8e6c4e7fb",
+      "file": "pocketwatch-1.0.0-py3-none-any.whl"
+    },
+    {
+      "sha256": "ec44ddbf80484cda6af54ce1f2f3d81558da024d11eebfc5652de43e9d8393ed",
+      "file": "pocketwatch-1.0.0-requirements.txt"
+    },
+    {
+      "sha256": "169d3b180d012e136968165672ddc4e64149c915fcfdf84e9765ff14f9471642",
+      "file": "install.sh"
+    },
+    {
+      "sha256": "0597d87b11f7c589cdf3be6db68d257d621da5cb198ca41597fdd015842de771",
+      "file": "install.ps1"
+    },
+    {
+      "sha256": "0dbb615a9491bf8b65547995075c1b1c6eacc7acd95931b650953cf25866d09f",
+      "file": "setup-hwinfo.ps1"
+    },
+    {
+      "sha256": "0adcb4062f33c64af0e37ece0c204826b41916b65e6ee8046ce01def3c8d7638",
+      "file": "pocketwatch.apk"
+    }
+  ]
+}

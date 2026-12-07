@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon (Android 13+): the watch drawn in outline, tinted by the system. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 82 %, nudged down: the bow clears the round mask (safe zone, radius 33). -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.82" android:scaleY="0.82" android:translateY="3">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.6" android:fillColor="#00000000" android:pathData="M54,22.5m-5,0a5,5 0 1 1 10,0a5,5 0 1 1 -10,0" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M50.5,29.5 L57.5,29.5 Q59,29.5 59,31 L59,35.5 L49,35.5 L49,31 Q49,29.5 50.5,29.5Z" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4.5" android:fillColor="#00000000" android:pathData="M54,60m-21.75,0a21.75,21.75 0 1 1 43.5,0a21.75,21.75 0 1 1 -43.5,0" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4.2" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M54,60 L54,45 M54,60 L64.5,54" />
+    </group>
+</vector>

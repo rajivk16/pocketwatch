@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Plain HTTP is refused everywhere. The laptop is reached over TLS pinned to its own certificate. -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

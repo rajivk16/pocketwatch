@@ -1,0 +1,11 @@
+{
+  "name": "pocketwatch-dev-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@material/material-color-utilities": "0.4.0"
+  },
+  "scripts": {
+    "themes": "node --import ./resolve-js.mjs m3themes.mjs"
+  }
+}
