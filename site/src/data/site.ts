@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'Pocketwatch',
-  url: 'https://pocketwatch.vercel.app',
+  url: 'https://getpocketwatch.vercel.app',
   repo: 'https://github.com/rajivk16/pocketwatch',
   release: 'https://github.com/rajivk16/pocketwatch/releases/latest',
   title: 'Pocketwatch: your laptop, in your pocket',

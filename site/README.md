@@ -17,4 +17,6 @@ Content lives in `src/data/site.ts`. The checksums and APK certificate come from
 Deploying: import the repository in Vercel with **Root Directory** set to `site`. `vercel.json` sets the build and
 the security headers.
 
+Live at https://getpocketwatch.vercel.app.
+
 Fonts: Google Sans Flex and Google Sans Code (SIL Open Font License, see `public/fonts/`), subset to Latin.

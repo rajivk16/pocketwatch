@@ -3,6 +3,8 @@
 Your laptop, on your phone. See how hot and busy it is, whether Claude Code is still working, and what needs a
 look, from across the room or across town. Free and open source.
 
+**[getpocketwatch.vercel.app](https://getpocketwatch.vercel.app)** · [Download v1.0.0](https://github.com/rajivk16/pocketwatch/releases/latest)
+
 - **What's unusual comes first.** Running hot, memory nearly full, battery low: those lead; everything else waits
   in a calm grid below.
 - **Claude Code at a glance.** Which sessions are working, a "Claude · working 12 min" line in your notifications,
